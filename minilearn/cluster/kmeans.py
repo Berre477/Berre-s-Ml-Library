@@ -17,5 +17,21 @@ class Kmeans:
         rows ,cols = X.shape
         pick = np.zeros((self.n_clusters , cols),dtype=np.float32)
 
+        pick[0] = X[rng.intergers(n_rows)]
+        min_sq_dists = np.sum((X - pick[0]) ** 2,axis = 1)
+
+        for i in range(1 ,self.k):
+            dist_sum = min_sq_dists.sum()
+            if dist_sum <= 0.0 : idx = rng.integers(rows)
+            else:
+                weight , idx = min_sq_dists / dist_sum , rng.choice(rows,p=weight)
+
+            pick[i] = X[idx]
+
+            dist_new = np.sum((X - pick[i]) ** 2, axis=1)
+            min_sq_dists = min_sq_dists = np.minimum(min_sq_dists, dist_new)
+
+        return pick
+
 
         
